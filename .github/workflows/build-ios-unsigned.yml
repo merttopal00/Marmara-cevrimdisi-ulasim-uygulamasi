@@ -41,14 +41,16 @@ jobs:
         working-directory: apps/mobile/ios
         run: |
           WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
-          echo "Using workspace: $WORKSPACE"
-          SCHEME=$(xcodebuild -list -json -workspace "$WORKSPACE" | python3 -c "import sys, json; d=json.load(sys.stdin); print(d['workspace']['schemes'][0])")
-          echo "Using scheme: $SCHEME"
+          PROJECT=$(find . -maxdepth 1 -name "*.xcodeproj" | head -n 1)
+          echo "Using workspace: $WORKSPACE, project: $PROJECT"
+          SCHEME=$(xcodebuild -list -json -project "$PROJECT" | python3 -c "import sys, json; d=json.load(sys.stdin); print(d['project']['schemes'][0])")
+          echo "Using app scheme: $SCHEME"
           xcodebuild \
             -workspace "$WORKSPACE" \
             -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -59,8 +61,13 @@ jobs:
       - name: Package unsigned IPA
         working-directory: apps/mobile/ios
         run: |
+          ls -la build/Build/Products/Release-iphoneos || true
           APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           echo "Found app bundle: $APP_PATH"
+          if [ -z "$APP_PATH" ]; then
+            echo "ERROR: .app bundle not found"
+            exit 1
+          fi
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           zip -r -y ../MarmaraOfflineTransit-unsigned.ipa Payload
