@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Marmara Çevrimdışı Ulaşım",
+    "slug": "marmara-offline-transit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.marmara.offlinetransit",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Bulunduğunuz konuma en yakın durakları ve çevrimdışı rotaları göstermek için konum izni gereklidir."
+      }
+    },
+    "android": {
+      "package": "com.marmara.offlinetransit",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Çevrimdışı durak ve rota tespiti için konum izni gereklidir."
+        }
+      ],
+      "expo-sqlite",
+      "expo-asset",
+      "@maplibre/maplibre-react-native"
+    ],
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  }
+}

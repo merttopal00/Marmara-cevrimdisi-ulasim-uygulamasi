@@ -1,0 +1,19 @@
+# Node & Expo
+node_modules/
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/dist/
+packages/routing-core/dist/
+
+# Python ETL caches & intermediate outputs (keep mobile bundled sqlite)
+__pycache__/
+*.pyc
+.pytest_cache/
+etl/.cache/
+etl/dist/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
